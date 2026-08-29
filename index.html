@@ -1,0 +1,38 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#1f6f43"><link rel="manifest" href="manifest.json"><link rel="stylesheet" href="style.css">
+<title>My Rooftop Garden</title></head><body>
+<header><div><small>SMART PLANT CARE</small><h1>🌿 My Rooftop Garden</h1><p>Offline plant inventory, care & observations</p></div></header>
+<main>
+<section id="home"><div class="hero"><h2>Garden Dashboard</h2><p>Your uploaded rooftop garden converted into a simple offline-first plant care companion.</p>
+<div class="stats"><div><b>6</b><span>identified groups</span></div><div><b>2</b><span>high-confidence flowers</span></div><div><b>Offline</b><span>care records</span></div></div></div>
+<h2>Quick care</h2><div class="tips"><p>💧 Check soil before watering rather than watering every pot on the same schedule.</p><p>🔎 Inspect stippled leaves—especially undersides—for mites/thrips.</p><p>✂️ Remove dead/damaged material and maintain airflow between crowded containers.</p><p>🪴 Ensure every drum, pot and grow bag drains freely.</p></div></section>
+
+<section id="camera">
+  <h2>Live Plant Tracker</h2>
+  <p class="muted">Uses the phone camera and a zero-shot vision model to locate likely plant types in the live view. First model load needs internet and can take time.</p>
+  <div class="cameraShell">
+    <video id="video" autoplay playsinline muted></video>
+    <canvas id="overlay"></canvas>
+    <div id="cameraStatus" class="cameraStatus">Camera stopped</div>
+  </div>
+  <div id="secureWarning" class="secureWarning" hidden></div>
+  <div class="cameraControls">
+    <button id="startCamera">Start camera</button>
+    <button id="loadDetector" class="ghost">Load AI detector</button>
+    <button id="stopCamera" class="ghost">Stop</button>
+    <button id="switchCamera" class="ghost">Switch camera</button>
+  </div>
+  <details>
+    <summary>Detection labels</summary>
+    <div id="labelChips" class="chips"></div>
+    <p class="muted">These labels are based on the plant groups identified from your uploaded garden photos. You can edit them later in app.js.</p>
+  </details>
+</section>
+
+<section id="inventory"><h2>Plant Inventory</h2><input id="search" placeholder="Search plants…"><div id="plants" class="grid"></div></section>
+<section id="care"><h2>Care Tasks</h2><p class="muted">Tasks are stored on this device.</p><div id="tasks"></div></section>
+<section id="journal"><h2>Garden Journal</h2><select id="logPlant"></select><textarea id="logNote" placeholder="Example: New buds seen; soil still moist; spotted leaves reduced…"></textarea><button onclick="addLog()">Save observation</button><div id="logs"></div></section>
+<section id="gallery"><h2>Photo Gallery</h2><div class="gallery"><img src="images/IMG_0233.jpeg" loading="lazy" alt="Garden photo"><img src="images/IMG_0234.jpeg" loading="lazy" alt="Garden photo"><img src="images/IMG_0236.jpeg" loading="lazy" alt="Garden photo"><img src="images/IMG_0237.jpeg" loading="lazy" alt="Garden photo"><img src="images/IMG_0238.jpeg" loading="lazy" alt="Garden photo"><img src="images/IMG_0239.jpeg" loading="lazy" alt="Garden photo"><img src="images/IMG_0240.jpeg" loading="lazy" alt="Garden photo"><img src="images/IMG_0241.jpeg" loading="lazy" alt="Garden photo"><img src="images/IMG_0242.jpeg" loading="lazy" alt="Garden photo"><img src="images/IMG_0243.jpeg" loading="lazy" alt="Garden photo"><img src="images/IMG_0245.jpeg" loading="lazy" alt="Garden photo"><img src="images/IMG_0246.jpeg" loading="lazy" alt="Garden photo"><img src="images/IMG_0247.jpeg" loading="lazy" alt="Garden photo"><img src="images/IMG_0248.jpeg" loading="lazy" alt="Garden photo"><img src="images/IMG_0249.jpeg" loading="lazy" alt="Garden photo"><img src="images/IMG_0250.jpeg" loading="lazy" alt="Garden photo"><img src="images/IMG_0251.jpeg" loading="lazy" alt="Garden photo"><img src="images/IMG_0252.jpeg" loading="lazy" alt="Garden photo"><img src="images/IMG_0253.jpeg" loading="lazy" alt="Garden photo"><img src="images/IMG_0254.jpeg" loading="lazy" alt="Garden photo"><img src="images/IMG_0255.jpeg" loading="lazy" alt="Garden photo"><img src="images/IMG_0256.jpeg" loading="lazy" alt="Garden photo"><img src="images/IMG_0257.jpeg" loading="lazy" alt="Garden photo"><img src="images/IMG_0258.jpeg" loading="lazy" alt="Garden photo"><img src="images/IMG_0259.jpeg" loading="lazy" alt="Garden photo"><img src="images/IMG_0260.jpeg" loading="lazy" alt="Garden photo"><img src="images/IMG_0261.jpeg" loading="lazy" alt="Garden photo"><img src="images/IMG_0262.jpeg" loading="lazy" alt="Garden photo"><img src="images/IMG_0263.jpeg" loading="lazy" alt="Garden photo"><img src="images/IMG_0264.jpeg" loading="lazy" alt="Garden photo"><img src="images/IMG_0265.jpeg" loading="lazy" alt="Garden photo"><img src="images/IMG_0266.jpeg" loading="lazy" alt="Garden photo"><img src="images/IMG_0267.jpeg" loading="lazy" alt="Garden photo"><img src="images/IMG_0268.jpeg" loading="lazy" alt="Garden photo"><img src="images/IMG_0269.jpeg" loading="lazy" alt="Garden photo"><img src="images/IMG_0270.jpeg" loading="lazy" alt="Garden photo"><img src="images/IMG_0271.jpeg" loading="lazy" alt="Garden photo"><img src="images/IMG_0272.jpeg" loading="lazy" alt="Garden photo"><img src="images/IMG_0273.jpeg" loading="lazy" alt="Garden photo"><img src="images/IMG_0274.jpeg" loading="lazy" alt="Garden photo"></div></section>
+</main>
+<nav><button data-tab="home">🏠<span>Home</span></button><button data-tab="camera">📹<span>Live</span></button><button data-tab="inventory">🌱<span>Plants</span></button><button data-tab="care">✅<span>Care</span></button><button data-tab="journal">📝<span>Journal</span></button><button data-tab="gallery">📷<span>Photos</span></button></nav>
+<script src="app.js"></script></body></html>
